@@ -29,22 +29,26 @@ export default function Home() {
     casual: {
       title: 'Casual Collection',
       description: 'Everyday wear for modern lifestyle',
-      products: products.filter(p => [1, 4].includes(parseInt(p.id)))
+      products: products.filter(p => [1, 4, 7].includes(parseInt(p.id))),
+      slug: 'casual'
     },
     luxury: {
       title: 'Luxury Line',
       description: 'Premium fabrics and exquisite finishes',
-      products: products.filter(p => [2, 6].includes(parseInt(p.id)))
+      products: products.filter(p => [2, 6, 8].includes(parseInt(p.id))),
+      slug: 'luxury'
     },
     professional: {
       title: 'Professional Wear',
       description: 'Perfect for corporate and formal occasions',
-      products: products.filter(p => [3].includes(parseInt(p.id)))
+      products: products.filter(p => [3, 9, 12].includes(parseInt(p.id))),
+      slug: 'professional'
     },
     comfort: {
       title: 'Summer Comfort',
       description: 'Breathable and lightweight for warm seasons',
-      products: products.filter(p => [5].includes(parseInt(p.id)))
+      products: products.filter(p => [5, 10, 11].includes(parseInt(p.id))),
+      slug: 'comfort'
     }
   };
 
@@ -99,16 +103,31 @@ export default function Home() {
                 ))}
               </div>
             ) : category.products.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {category.products.map((product, idx) => (
-                  <div
-                    key={product.id}
-                    className="animate-scaleIn"
-                    style={{ animationDelay: `${idx * 50}ms` }}
+              <div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                  {category.products.map((product, idx) => (
+                    <div
+                      key={product.id}
+                      className="animate-scaleIn"
+                      style={{ animationDelay: `${idx * 50}ms` }}
+                    >
+                      <ProductCard product={product} />
+                    </div>
+                  ))}
+                </div>
+                
+                {/* Explore More Button */}
+                <div className="flex justify-end">
+                  <Link 
+                    href={`/collections/${category.slug}`}
+                    className="inline-flex items-center gap-3 px-8 py-4 bg-black text-white font-semibold rounded hover:bg-gray-900 transition-all duration-300 transform hover:scale-105 group animate-slideInRight"
                   >
-                    <ProductCard product={product} />
-                  </div>
-                ))}
+                    <span>Explore More</span>
+                    <svg className="w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                  </Link>
+                </div>
               </div>
             ) : null}
           </div>

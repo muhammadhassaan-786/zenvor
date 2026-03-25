@@ -5,3 +5,9 @@ id,name,description,price,image,sizes,colors,stock
 4,Urban Casual Tee,Contemporary casual shirt with modern design,44.99,/images/shirt4.jpg,XS|S|M|L|XL|XXL,Black|White|Graphite|Navy|Olive,200
 5,Premium Linen Shirt,Breathable linen for warm season comfort,69.99,/images/shirt5.jpg,XS|S|M|L|XL|XXL,White|Beige|Sage|Sky Blue|Coral,90
 6,Designer Formal Shirt,High-end formal shirt with premium stitching,89.99,/images/shirt6.jpg,XS|S|M|L|XL|XXL,White|Black|Navy|Silver Gray|Burgundy,80
+7,Casual Everyday Cotton,Perfect everyday wear with comfort fit,52.99,/images/shirt1.jpg,XS|S|M|L|XL|XXL,Black|White|Navy|Forest Green|Khaki,175
+8,Premium Luxury Rayon,Luxurious rayon blend for sophisticated look,84.99,/images/shirt2.jpg,XS|S|M|L|XL|XXL,Burgundy|Gold|Navy|Emerald|Charcoal,85
+9,Executive Dress Shirt,Professional dress shirt for corporate excellence,74.99,/images/shirt3.jpg,XS|S|M|L|XL|XXL,White|Pale Blue|Cream|Light Gray|Blush,110
+10,Relaxed Casual Fit,Ultra-comfortable casual shirt for leisure,48.99,/images/shirt4.jpg,XS|S|M|L|XL|XXL,Black|White|Navy|Sand|Rust,220
+11,Summer Linen Blend,Ultra-breathable linen for summer elegance,72.99,/images/shirt5.jpg,XS|S|M|L|XL|XXL,White|Linen|Sage|Ocean Blue|Coral,95
+12,Luxury Evening Wear,High-end evening shirt with exquisite details,94.99,/images/shirt6.jpg,XS|S|M|L|XL|XXL,Midnight|Gold|Silver|Burgundy|Black,75
