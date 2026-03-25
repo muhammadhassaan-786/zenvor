@@ -64,6 +64,24 @@ export function getProductById(id) {
   return products.find(p => p.id === String(id));
 }
 
+// Update product stock
+export function updateProductStock(id, quantityToRemove) {
+  const headers = ['id', 'name', 'description', 'price', 'image', 'sizes', 'colors', 'stock'];
+  const products = getProducts();
+  
+  const productIndex = products.findIndex(p => p.id === String(id));
+  if (productIndex === -1) {
+    throw new Error(`Product with id ${id} not found`);
+  }
+  
+  const currentStock = parseInt(products[productIndex].stock) || 0;
+  const newStock = Math.max(0, currentStock - parseInt(quantityToRemove));
+  products[productIndex].stock = String(newStock);
+  
+  writeCSV('products.csv', products, headers);
+  return products[productIndex];
+}
+
 // Get or create users list
 export function getUsers() {
   const headers = ['id', 'email', 'password', 'created_at'];
@@ -118,4 +136,33 @@ export function addOrder(userEmail, items, totalPrice, paymentMethod) {
   orders.push(order);
   writeCSV('orders.csv', orders, headers);
   return order;
+}
+
+// Get reviews by product ID
+export function getReviewsByProductId(productId) {
+  const headers = ['id', 'product_id', 'user_id', 'rating', 'comment', 'name', 'email', 'created_at'];
+  const reviews = readCSV('reviews.csv', headers);
+  return reviews.filter(r => r.product_id === String(productId));
+}
+
+// Add review
+export function addReview(productId, userId, rating, comment, name, email) {
+  const headers = ['id', 'product_id', 'user_id', 'rating', 'comment', 'name', 'email', 'created_at'];
+  const reviews = readCSV('reviews.csv', headers);
+  const newId = reviews.length > 0 ? Math.max(...reviews.map(r => parseInt(r.id) || 0)) + 1 : 1;
+  
+  const review = {
+    id: String(newId),
+    product_id: String(productId),
+    user_id: String(userId),
+    rating: String(rating),
+    comment: comment || '',
+    name,
+    email,
+    created_at: new Date().toISOString()
+  };
+  
+  reviews.push(review);
+  writeCSV('reviews.csv', reviews, headers);
+  return review;
 }
