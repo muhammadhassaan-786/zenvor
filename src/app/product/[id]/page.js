@@ -72,20 +72,20 @@ export default function ProductDetail() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white animate-fadeIn">
       <div className="max-w-6xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {/* Product Image */}
-          <div className="flex items-center justify-center bg-gray-100 rounded-lg aspect-[4/3] relative overflow-hidden">
+          <div className="flex items-center justify-center bg-gray-100 rounded-lg aspect-[4/3] relative overflow-hidden animate-slideInLeft">
             <img
               src={imageSrc}
               alt={product.name}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
             />
           </div>
 
           {/* Product Details */}
-          <div className="space-y-8">
+          <div className="space-y-8 animate-slideInRight">
             {/* Product Name */}
             <div>
               <h1 className="text-4xl font-bold text-gray-900 mb-4">
@@ -110,7 +110,7 @@ export default function ProductDetail() {
 
             {/* Success Message */}
             {successMessage && (
-              <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded">
+              <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded animate-fadeInUp">
                 {successMessage}
               </div>
             )}
@@ -120,7 +120,7 @@ export default function ProductDetail() {
               <h3 className="text-lg font-semibold text-gray-900 mb-4">Product Details</h3>
               <ul className="space-y-3">
                 {features.map((feature, index) => (
-                  <li key={index} className="flex items-start gap-3">
+                  <li key={index} className="flex items-start gap-3 animate-fadeInUp" style={{ animationDelay: `${index * 50}ms` }}>
                     <span className="text-gray-400 mt-1">•</span>
                     <p className="text-gray-700">{feature}</p>
                   </li>

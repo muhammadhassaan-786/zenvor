@@ -103,8 +103,8 @@ export default function Auth() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center py-12 px-4">
-      <div className="w-full max-w-sm">
+    <div className="min-h-screen bg-white flex items-center justify-center py-12 px-4 animate-fadeIn">
+      <div className="w-full max-w-sm animate-scaleIn">
         {/* Header */}
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-gray-900">ZENVOR</h1>

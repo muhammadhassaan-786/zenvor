@@ -8,17 +8,17 @@ export default function ProductCard({ product }) {
 
   return (
     <Link href={`/product/${product.id}`}>
-      <div className="bg-white rounded-lg shadow hover:shadow-lg transition-shadow cursor-pointer overflow-hidden">
+      <div className="bg-white rounded-lg shadow hover:shadow-xl transition-all duration-500 cursor-pointer overflow-hidden group">
         <div className="relative bg-gray-200 w-full aspect-[4/3] overflow-hidden flex items-center justify-center">
           <img
             src={imageSrc}
             alt={product.name}
-            className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
           />
         </div>
         
         <div className="p-4">
-          <h3 className="font-semibold text-gray-900 text-lg mb-2">
+          <h3 className="font-semibold text-gray-900 text-lg mb-2 group-hover:text-gray-700 transition-colors duration-300">
             {product.name}
           </h3>
           
@@ -30,7 +30,7 @@ export default function ProductCard({ product }) {
             <p className="text-2xl font-bold text-gray-900">
               ${product.price}
             </p>
-            <span className={`text-xs font-semibold ${product.stock > 50 ? 'text-green-600' : product.stock > 0 ? 'text-orange-600' : 'text-red-600'}`}>
+            <span className={`text-xs font-semibold px-3 py-1 rounded-full transition-colors duration-300 ${product.stock > 50 ? 'bg-green-50 text-green-600' : product.stock > 0 ? 'bg-orange-50 text-orange-600' : 'bg-red-50 text-red-600'}`}>
               {product.stock > 0 ? 'In Stock' : 'Out of Stock'}
             </span>
           </div>
