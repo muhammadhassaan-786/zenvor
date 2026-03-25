@@ -5,11 +5,11 @@ import { useRouter } from 'next/navigation';
 
 export default function Auth() {
   const router = useRouter();
-  const [step, setStep] = useState('email'); // email, password, or mode selection
+  const [step, setStep] = useState('email'); // email or password
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [mode, setMode] = useState('login'); // login or signup
+  const [isNewUser, setIsNewUser] = useState(false); // true for signup, false for login
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -27,25 +27,25 @@ export default function Auth() {
       return;
     }
 
-    // Check if user exists for login or new for signup
+    // Check if user exists
     setLoading(true);
     try {
-      const response = await fetch('/api/auth/login', {
+      const response = await fetch('/api/auth/check', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password: '' })
+        body: JSON.stringify({ email })
       });
 
+      const data = await response.json();
+      
       if (response.ok) {
-        setMode('login');
+        setIsNewUser(!data.exists);
+        setStep('password');
       } else {
-        setMode('signup');
+        setError('Failed to check email');
       }
-
-      setStep('mode');
     } catch {
-      setMode('signup');
-      setStep('mode');
+      setError('Failed to check email. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -60,7 +60,7 @@ export default function Auth() {
       return;
     }
 
-    if (mode === 'signup') {
+    if (isNewUser) {
       if (password.length < 6) {
         setError('Password must be at least 6 characters');
         return;
@@ -74,7 +74,7 @@ export default function Auth() {
 
     setLoading(true);
     try {
-      const endpoint = mode === 'login' ? '/api/auth/login' : '/api/auth/signup';
+      const endpoint = isNewUser ? '/api/auth/signup' : '/api/auth/login';
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -156,7 +156,7 @@ export default function Auth() {
                 {email}
               </h2>
               <p className="text-gray-600 text-sm">
-                {mode === 'login' ? 'Enter your password' : 'Create a new account'}
+                {isNewUser ? 'Create a new account' : 'Enter your password'}
               </p>
             </div>
 
@@ -193,7 +193,7 @@ export default function Auth() {
           <form onSubmit={handlePasswordSubmit} className="space-y-6">
             <div>
               <h2 className="text-2xl font-semibold text-gray-900 mb-2">
-                {mode === 'login' ? 'Enter your password' : 'Create a password'}
+                {isNewUser ? 'Create a password' : 'Enter your password'}
               </h2>
               <p className="text-gray-600 text-sm">{email}</p>
             </div>
@@ -209,12 +209,12 @@ export default function Auth() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder={mode === 'login' ? 'Enter your password' : 'Create a password'}
+                placeholder={isNewUser ? 'Create a password' : 'Enter your password'}
                 className="w-full px-4 py-3 border border-gray-300 rounded font-medium text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-black"
               />
             </div>
 
-            {mode === 'signup' && (
+            {isNewUser && (
               <div>
                 <input
                   type="password"
@@ -231,7 +231,7 @@ export default function Auth() {
               disabled={loading}
               className="w-full bg-black text-white py-3 rounded font-semibold hover:bg-gray-900 transition disabled:opacity-50"
             >
-              {loading ? 'Please wait...' : (mode === 'login' ? 'Sign In' : 'Create Account')}
+              {loading ? 'Please wait...' : (isNewUser ? 'Create Account' : 'Sign In')}
             </button>
 
             <button
@@ -239,7 +239,7 @@ export default function Auth() {
               onClick={() => {
                 setPassword('');
                 setConfirmPassword('');
-                setStep('mode');
+                setStep('email');
               }}
               className="w-full text-center text-blue-600 hover:text-blue-800 text-sm font-medium"
             >

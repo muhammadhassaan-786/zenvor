@@ -1,5 +1,5 @@
 id,name,description,price,image,sizes,colors,stock
-1,Premium Cotton Shirt,Classic premium cotton shirt perfect for any occasion,49.99,/images/shirt1.jpg,XS|S|M|L|XL|XXL,Black|White|Navy|Charcoal|Gray|Stone,150
+1,Premium Cotton Shirt,Classic cotton shirt perfect for any occasion,49.99,/images/shirt1.jpg,XS|S|M|L|XL|XXL,Black|White|Navy|Charcoal|Gray|Stone,150
 2,Luxury Silk Blend,Elegant silk blend shirt with premium finish,79.99,/images/shirt2.jpg,XS|S|M|L|XL|XXL,Burgundy|Cream|Navy|Sage|Charcoal,100
 3,Minimalist Oxford,Timeless Oxford cloth shirt for professional wear,59.99,/images/shirt3.jpg,XS|S|M|L|XL|XXL,White|Light Blue|Pink|Yellow|Mint,120
 4,Urban Casual Tee,Contemporary casual shirt with modern design,44.99,/images/shirt4.jpg,XS|S|M|L|XL|XXL,Black|White|Graphite|Navy|Olive,200

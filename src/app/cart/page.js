@@ -28,6 +28,13 @@ export default function Cart() {
 
   const updateQuantity = (cartId, newQuantity) => {
     if (newQuantity < 1) return;
+    
+    // Find the item to check stock
+    const item = cart.find(i => i.cartId === cartId);
+    if (item && newQuantity > item.stock) {
+      return; // Silently prevent exceeding stock
+    }
+    
     const updatedCart = cart.map(item =>
       item.cartId === cartId ? { ...item, quantity: newQuantity } : item
     );
@@ -85,10 +92,14 @@ export default function Cart() {
                     <span className="w-8 text-center font-semibold text-gray-900">{item.quantity}</span>
                     <button
                       onClick={() => updateQuantity(item.cartId, item.quantity + 1)}
-                      className="border-2 border-black w-8 h-8 rounded hover:bg-black hover:text-white text-gray-900 font-bold transition"
+                      disabled={item.quantity >= item.stock}
+                      className="border-2 border-black w-8 h-8 rounded hover:bg-black hover:text-white text-gray-900 font-bold transition disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       +
                     </button>
+                    {item.quantity >= item.stock && (
+                      <span className="text-xs text-red-600 font-semibold">Max</span>
+                    )}
                     <button
                       onClick={() => removeFromCart(item.cartId)}
                       className="text-red-600 hover:text-red-800 text-sm font-semibold ml-4"

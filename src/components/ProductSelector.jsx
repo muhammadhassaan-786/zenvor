@@ -27,6 +27,11 @@ export default function ProductSelector({ product, onAddToCart }) {
       return;
     }
 
+    if (quantity > parseInt(product.stock)) {
+      setError(`Only ${product.stock} items available in stock`);
+      return;
+    }
+
     onAddToCart({
       productId: product.id,
       productName: product.name,
@@ -34,6 +39,7 @@ export default function ProductSelector({ product, onAddToCart }) {
       size: selectedSize,
       color: selectedColor,
       quantity: parseInt(quantity),
+      stock: parseInt(product.stock),
       image: product.image
     });
 
@@ -49,12 +55,12 @@ export default function ProductSelector({ product, onAddToCart }) {
         <label className="block text-sm font-semibold text-gray-900 mb-3">
           SIZE
         </label>
-        <div className="grid grid-cols-4 gap-2">
+        <div className="flex gap-2 flex-wrap">
           {sizes.map((size) => (
             <button
               key={size}
               onClick={() => setSelectedSize(size)}
-              className={`py-2 border-2 rounded font-medium transition ${
+              className={`w-12 h-12 border-2 rounded font-medium text-sm transition flex items-center justify-center ${
                 selectedSize === size
                   ? 'border-black bg-black text-white'
                   : 'border-gray-300 text-gray-900 hover:border-black'
@@ -91,7 +97,7 @@ export default function ProductSelector({ product, onAddToCart }) {
       {/* Quantity Selector */}
       <div>
         <label className="block text-sm font-semibold text-gray-900 mb-3">
-          QUANTITY
+          QUANTITY (Max: {product.stock} available)
         </label>
         <div className="flex items-center gap-3">
           <button
@@ -103,12 +109,13 @@ export default function ProductSelector({ product, onAddToCart }) {
           <input
             type="number"
             value={quantity}
-            onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
+            onChange={(e) => setQuantity(Math.max(1, Math.min(parseInt(product.stock), parseInt(e.target.value) || 1)))}
             className="border-2 border-black w-16 h-10 rounded text-center font-semibold text-gray-900"
             min="1"
+            max={product.stock}
           />
           <button
-            onClick={() => setQuantity(quantity + 1)}
+            onClick={() => setQuantity(Math.min(parseInt(product.stock), quantity + 1))}
             className="border-2 border-black w-10 h-10 rounded hover:bg-black hover:text-white text-gray-900 font-bold transition"
           >
             +

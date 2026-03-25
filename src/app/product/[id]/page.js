@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import ProductSelector from '@/components/ProductSelector';
+import { getProductImage } from '@/lib/imageHandler';
 
 export default function ProductDetail() {
   const params = useParams();
@@ -58,38 +59,51 @@ export default function ProductDetail() {
     );
   }
 
+  const imageSrc = getProductImage(product.id, product.image);
+
+  // Sample features and trust metrics (these should ideally come from the database)
+  const features = [
+    '100% Cotton with a premium super soft feel.',
+    'Features an imported metal zipper.',
+    'Side slit for better fit and comfort.',
+    'Fairly produced, certified and triple audited.',
+    'Slim ribbed collar for crisp look.',
+    'Material: High Quality 100% Cotton Pique.'
+  ];
+
   return (
     <div className="min-h-screen bg-white">
       <div className="max-w-6xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           {/* Product Image */}
-          <div className="bg-gray-100 rounded-lg h-96 flex items-center justify-center">
-            <div className="text-center text-gray-500">
-              <p className="text-lg">{product.name}</p>
-              <p className="text-sm mt-2">Product Image</p>
-            </div>
+          <div className="flex items-center justify-center bg-gray-100 rounded-lg aspect-[4/3] relative overflow-hidden">
+            <img
+              src={imageSrc}
+              alt={product.name}
+              className="w-full h-full object-cover"
+            />
           </div>
 
           {/* Product Details */}
           <div className="space-y-8">
+            {/* Product Name */}
             <div>
-              <h1 className="text-4xl font-bold text-gray-900 mb-2">
+              <h1 className="text-4xl font-bold text-gray-900 mb-4">
                 {product.name}
               </h1>
-              <p className="text-2xl text-gray-900 font-bold mb-4">
-                ${product.price}
+            </div>
+
+            {/* Price Section */}
+            <div className="border-b pb-6">
+              <p className="text-3xl font-bold text-gray-900 mb-2">
+                Rs.{product.price}
               </p>
-              <p className="text-gray-600 text-lg leading-relaxed">
-                {product.description}
+              <p className="text-sm text-gray-600">
+                Tax included. Shipping calculated at checkout.
               </p>
             </div>
 
-            {/* Stock Info */}
-            <div className="bg-gray-50 p-4 rounded">
-              <p className="text-sm font-semibold text-gray-900">
-                Stock Available: {product.stock}
-              </p>
-            </div>
+
 
             {/* Product Selector */}
             <ProductSelector product={product} onAddToCart={handleAddToCart} />
@@ -100,6 +114,19 @@ export default function ProductDetail() {
                 {successMessage}
               </div>
             )}
+
+            {/* Product Features */}
+            <div className="border-t pt-6">
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">Product Details</h3>
+              <ul className="space-y-3">
+                {features.map((feature, index) => (
+                  <li key={index} className="flex items-start gap-3">
+                    <span className="text-gray-400 mt-1">•</span>
+                    <p className="text-gray-700">{feature}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

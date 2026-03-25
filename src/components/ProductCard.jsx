@@ -1,16 +1,20 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
+import { getProductImage } from '@/lib/imageHandler';
 
 export default function ProductCard({ product }) {
+  const imageSrc = getProductImage(product.id, product.image);
+
   return (
     <Link href={`/product/${product.id}`}>
       <div className="bg-white rounded-lg shadow hover:shadow-lg transition-shadow cursor-pointer overflow-hidden">
-        <div className="relative bg-gray-200 h-64 flex items-center justify-center">
-          <div className="text-center text-gray-500">
-            <p className="text-sm">{product.name}</p>
-          </div>
+        <div className="relative bg-gray-200 w-full aspect-[4/3] overflow-hidden flex items-center justify-center">
+          <img
+            src={imageSrc}
+            alt={product.name}
+            className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+          />
         </div>
         
         <div className="p-4">
